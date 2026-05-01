@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A futuristic luxury car showroom with interactive 3D previews.">
+    <title>Aurum Motors | Drive the Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <canvas class="particle-field" id="particleField" aria-hidden="true"></canvas>
+
+    <div class="loader" id="loader" aria-label="Loading showroom">
+        <div class="loader-mark">
+            <span></span>
+            <strong>Aurum</strong>
+        </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Aurum Motors home">
+            <span class="brand-mark"></span>
+            Aurum Motors
+        </a>
+        <div class="nav-search search-panel glass" role="search">
+            <label for="carSearch">
+                <span>Search</span>
+                <input id="carSearch" type="search" placeholder="Search Ferrari, Bugatti, model, or brand..." autocomplete="off" aria-controls="carsGrid searchSuggestions" aria-expanded="false">
+            </label>
+            <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#cars">Cars</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <button class="icon-button" id="musicToggle" type="button" aria-label="Toggle background music">
+                <span class="music-icon">♪</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-ambient" aria-hidden="true"></div>
+            <div class="hero-copy reveal">
+                <p class="eyebrow">Private Hypercar Atelier</p>
+                <h1>Drive the Future</h1>
+                <p class="hero-text">A cinematic showroom for the rarest performance machines on earth, curated for collectors who expect engineering to feel like art.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#cars">Explore Cars</a>
+                    <a class="button ghost" href="#contact">Book Viewing</a>
+                </div>
+            </div>
+            <div class="hero-stage" id="heroCar" aria-label="Rotating 3D luxury car preview"></div>
+            <div class="hero-stats glass reveal">
+                <div><span>4</span><small>Icons</small></div>
+                <div><span>1,500+</span><small>HP Range</small></div>
+                <div><span>360</span><small>Preview</small></div>
+            </div>
+            <a class="scroll-cue" href="#cars" aria-label="Scroll to cars">
+                <span></span>
+            </a>
+        </section>
+
+        <section class="section showcase" id="cars">
+            <div class="section-heading reveal">
+                <p class="eyebrow">The Collection</p>
+                <h2>Machines With Presence</h2>
+                <p>Inspired by Ferrari, Lamborghini, Bugatti, and Rolls-Royce, each concept balances speed, theatre, and impossible finish.</p>
+            </div>
+            <p class="no-results" id="noResults" hidden>No matching cars found</p>
+            <div class="cars-grid" id="carsGrid"></div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="about-copy reveal">
+                <p class="eyebrow">Experience Design</p>
+                <h2>Luxury, Digitized</h2>
+                <p>Aurum pairs concierge-level acquisition with an immersive digital studio: live 3D previews, private configuration sessions, and delivery rituals shaped around the owner.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature glass reveal">
+                    <span>01</span>
+                    <h3>Private Sourcing</h3>
+                    <p>Confidential access to allocation-only vehicles and bespoke specifications.</p>
+                </article>
+                <article class="feature glass reveal">
+                    <span>02</span>
+                    <h3>Immersive Preview</h3>
+                    <p>Interactive 360 degree studies tuned for paint, stance, interior, and light.</p>
+                </article>
+                <article class="feature glass reveal">
+                    <span>03</span>
+                    <h3>White Glove Delivery</h3>
+                    <p>From climate-controlled transport to ceremony-ready handover.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section contact" id="contact">
+            <div class="section-heading reveal">
+                <p class="eyebrow">Concierge</p>
+                <h2>Begin the Acquisition</h2>
+            </div>
+            <div class="contact-panel glass reveal">
+                <form id="contactForm">
+                    <label>
+                        <span>Name</span>
+                        <input type="text" name="name" placeholder="Your name" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" name="email" placeholder="you@example.com" required>
+                    </label>
+                    <label>
+                        <span>Desired Model</span>
+                        <select name="model" required>
+                            <option value="">Select a vehicle</option>
+                            <option>Ferrari SF90 Stradale</option>
+                            <option>Lamborghini Revuelto</option>
+                            <option>Bugatti Chiron Super Sport</option>
+                            <option>Rolls-Royce Spectre</option>
+                            <option>Porsche 911 Turbo S</option>
+                            <option>McLaren Artura</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Message</span>
+                        <textarea name="message" rows="5" placeholder="Tell us what you want to experience" required></textarea>
+                    </label>
+                    <button class="button primary" type="submit">Send Request</button>
+                </form>
+                <div class="contact-details">
+                    <p>Private Studio</p>
+                    <h3>Newport Coast, California</h3>
+                    <a href="mailto:concierge@aurummotors.example">concierge@aurummotors.example</a>
+                    <a href="tel:+18882787866">+1 888 AURUM 66</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="carModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-shell glass">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close car details">×</button>
+            <div class="modal-media">
+                <div class="modal-preview" id="modalCar"></div>
+                <div class="gallery">
+                    <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Previous image">‹</button>
+                    <img id="modalImage" src="" alt="" loading="lazy">
+                    <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Next image">›</button>
+                </div>
+            </div>
+            <div class="modal-info">
+                <p class="eyebrow" id="modalModel"></p>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <div class="specs" id="modalSpecs"></div>
+                <div class="interior">
+                    <h3>Interior Features</h3>
+                    <ul id="modalInterior"></ul>
+                </div>
+                <div class="modal-actions">
+                    <button class="button primary" type="button">Configure</button>
+                    <button class="button ghost" type="button">Reserve Viewing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Aurum Motors</p>
+        <span>Concept showroom experience for modern luxury mobility.</span>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
